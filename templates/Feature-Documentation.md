@@ -2,7 +2,7 @@
 
 ## 1. Context
 * **User Story:** [user Story Title]
-* **Target Role:** [] Admin / User / Driver / Passenger
+* **Target Role:** [ ] Admin / User / Driver / Passenger
 * **Author:** @username
 * **Date:** dd/mm/yyyy
 
