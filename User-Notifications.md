@@ -1,3 +1,6 @@
+---
+title: User Notifications
+---
 # Feature: User Notification Toast
 
 **Status:** In Progress  
