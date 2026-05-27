@@ -19,6 +19,8 @@
 
 * **`Login.tsx`**: \[Redirects users to Keycloak for SSO authentication\]
 
+* **`Recommended Port settings:`
+
 ---
 
 ## 3. QA & Test Coverage
