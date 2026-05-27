@@ -8,18 +8,26 @@
   - [x] **User**
   - [x] **Driver**
   - [x] **Passenger**
-* **Author:** @rathin 
+* **Author:** @rathin
 * **Date:** 27/05/2026
 
 ---
 
 ## 2. Architecture
 
+_VPN required_
+
 * **`ProtectedRoute.tsx`**: \[Auto redirects user based on their authentication status and roles\]
-
 * **`Login.tsx`**: \[Redirects users to Keycloak for SSO authentication\]
+* **`Recommended Port settings`**:
 
-* **`Recommended Port settings:`
+  We have access to limited configured ports which are set as allowed origins for Keycloak. Other ports might not be able to send auth requests to Keycloak.
+  * 3000 -\> Backend Development server
+  * 3030 -\> Backend Deployment server
+  * 3001 -\> Frontend Development server
+  * 5173 -\> Frontend Deployment server
+
+  **Note**: These setting can be saved in .env files
 
 ---
 
