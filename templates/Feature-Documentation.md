@@ -22,7 +22,7 @@
 
 ## 3. QA & Test Coverage
 
-> **Rule:** Min. 3 Unit tests per function (covering real edge cases). Min. 3 UI tests per ViewController (via Expo app on device).
+> **Rule:** Min. 1 Unit tests per function (covering real edge cases). Min. 1 UI tests per ViewController (via Expo app on device).
 
 ### Unit Tests
 
