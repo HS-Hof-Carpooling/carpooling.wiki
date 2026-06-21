@@ -7,7 +7,7 @@ title: User Notifications
 **Current Scope:** Notification toast component and notification history page
 **Author:** @tructrinh869
 **Date:** 26/05/2026
-**Last Updated:** 09/06/2026
+**Last Updated:** 21/06/2026
 
 ---
 
@@ -62,43 +62,38 @@ title: User Notifications
 
 > **Rule:** Minimum 3 unit tests per function covering real edge cases. Minimum 3 UI tests per ViewController/page.
 
-### 3.1 Unit Tests
+### 3.1 Unit Tests (9 tests - all passing)
 
-| Function / Logic Area                | Real-Case Scenario Tested                                | Expected Result                                                 | Pass (Y/N) |
-| ------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------- | ---------- |
-| Toast notification filtering         | Notification older than the configured new window exists | Old notification is filtered out and not shown as a toast       | Y          |
-| Toast notification rotation          | Multiple unread notifications exist                      | Notifications are displayed one by one after the toast duration | Y          |
-| Toast manual dismissal               | User clicks the close button                             | Current toast is dismissed and the next toast can be shown      | Y          |
-| Time formatting - NOW                | Newest notification is displayed                         | Time is shown as `NOW`                                          | Y          |
-| Time formatting - minutes            | Older notification exists within minute range            | Minute-based time format is displayed correctly                 | Y          |
-| Time formatting - datetime attribute | Time element is rendered                                 | Valid `datetime` attribute is added to the time element         | Y          |
-| Notification page sorting            | Multiple notifications exist                             | Notifications are ordered by newest first                       | Y          |
-| Notification page fallback - actor   | Actor data is missing or unknown                         | Fallback actor name is displayed correctly                      | Y          |
-| Notification page fallback - ride    | Ride data is missing or unknown                          | Fallback ride/destination text is displayed correctly           | Y          |
-| Notification count mapping           | Notification data is rendered on the page                | Displayed notification count matches source data                | Y          |
+| Function / Logic Area         | Real-Case Scenario Tested                            | Expected Result                                              | Pass (Y/N) |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ | ---------- |
+| fetchNotifications            | Fetches notifications successfully                   | Returns notifications array with correct structure           | Y          |
+| fetchNotifications            | Backend returns 401 unauthorized                     | Throws "Unauthorized - please log in again" error            | Y          |
+| fetchNotifications            | Backend request fails with non-401 status            | Throws "Failed to fetch notifications" error                 | Y          |
+| markNotificationAsRead        | Successfully marks notification as read              | Calls correct API endpoint with proper headers               | Y          |
+| markNotificationAsRead        | Mark as read request fails                           | Throws "Failed to mark notification as read" error           | Y          |
+| markNotificationAsRead        | Network error occurs                                 | Throws network error message                                 | Y          |
+| Notification Categories       | Handles Ride Request notification                    | Returns notification with correct type and category          | Y          |
+| Notification Categories       | Handles Ride Accepted notification                   | Returns notification with success type                       | Y          |
+| Notification Categories       | Handles Request Canceled notification                | Returns notification with error type                         | Y          |
 
 ---
 
-### 3.2 UI Tests
+### 3.2 E2E Tests (27 tests - all passing, 0 skipped)
 
-| Component / Page    | Real-Case Scenario Tested                                   | Expected Result                                                         | Pass (Y/N) |
-| ------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- | ---------- |
-| `Notification`      | User opens a page where the toast component is mounted      | Newest unread notification can be shown immediately                     | Y          |
-| `Notification`      | Toast duration passes                                       | Component cycles to the next notification                               | Y          |
-| `Notification`      | User clicks close button                                    | Current toast is dismissed immediately                                  | Y          |
-| `Notification`      | Old notification exists outside the new notification window | Old notification is not displayed                                       | Y          |
-| `Notification`      | Success notification is rendered                            | Toast uses `role="status"` and polite `aria-live`                       | Y          |
-| `Notification`      | Error notification is rendered                              | Toast uses `role="alert"` and assertive `aria-live`                     | Y          |
-| `Notification`      | Success notification is displayed                           | Success icon is rendered                                                | Y          |
-| `Notification`      | Error notification is displayed                             | Error icon is rendered                                                  | Y          |
-| `NotificationsPage` | User opens the notifications page                           | Page and notification list container are rendered                       | Y          |
-| `NotificationsPage` | Multiple notification categories exist                      | Each category is rendered with correct content and icons                | Y          |
-| `NotificationsPage` | Notifications have different creation times                 | Newest notification appears first                                       | Y          |
-| `NotificationsPage` | Notification time is rendered                               | Visible and screen-reader time text are displayed                       | Y          |
-| `NotificationsPage` | Notification is already read                                | Screen reader text includes `Read` status                               | Y          |
-| `NotificationsPage` | Notification time is displayed in days                      | Singular and plural day formats are displayed correctly                 | Y          |
-| `NotificationsPage` | Multiple notification types exist                           | All supported notification types are rendered correctly                 | Y          |
-| `NotificationsPage` | Actor and ride data exist                                   | Actor and ride information are mapped correctly to notification content | Y          |
+**Test file:** `frontend/tests/notifications.spec.ts` (9 tests × 3 browsers: Chromium, Firefox, WebKit)
+
+| Component / Page          | Real-Case Scenario Tested                                 | Expected Result                                                               | Pass (Y/N) |
+| ------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------- |
+| `NotificationsPage`       | Renders request notification categories                   | Shows "Request Created", "Ride Request", "Ride Accepted" buttons              | Y          |
+| `NotificationsPage`       | Clicking notification marks it as read                    | Calls `/notifications/:id/read` API endpoint                                  | Y          |
+| `NotificationsPage`       | Empty state when API returns no notifications             | Shows "No notifications available" message                                    | Y          |
+| `NotificationsPage`       | Graceful handling when API fails (500 error)              | Shows empty state, remains usable                                             | Y          |
+| `NotificationsPage`       | All 8 notification categories render                      | All categories visible with correct icons and messages                        | Y          |
+| `NotificationsPage`       | Sorts by created date (newest first)                      | Most recent notification appears first                                        | Y          |
+| `NotificationsPage`       | Exposes read/unread state in accessible names             | aria-label includes "Read" or "Unread" prefix                                 | Y          |
+| `Notification` & Page     | WCAG 2.1 AA compliance (axe scan)                         | Zero accessibility violations (wcag2a, wcag2aa, wcag21aa)                     | Y          |
+| `NotificationsPage`       | aria-live region for dynamic updates                      | List has `aria-live="polite"` and `aria-relevant="additions text"`            | Y          |
+| `Notification`            | Screen reader announces notification details              | aria-label contains category, message text, and relative timestamp            | Y          |
 
 ---
 
