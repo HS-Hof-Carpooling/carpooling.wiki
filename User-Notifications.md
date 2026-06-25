@@ -28,86 +28,158 @@ title: User Notifications
 
 ### 2.1 Notification Toast
 
-* `Notification`: Displays temporary toast notifications for ride-related updates.
-* Toast rotation logic: Shows unread/new notifications one by one after a configured interval.
-* Close button: Allows the user to dismiss the current toast manually.
-* Auto-dismiss behavior: Removes the toast automatically after the display duration expires.
-* Accessibility:
+The `Notification` component displays temporary toast notifications for ride-related updates.
 
-  * Success notifications use `role="status"` with polite live announcement.
-  * Error notifications use `role="alert"` with assertive live announcement.
-  * Toast content includes valid semantic time information.
+Key behaviours covered:
+
+- Displays unread and recent notifications as toast messages.
+- Rotates unread/new notifications one by one after the configured interval.
+- Allows users to dismiss the current toast manually.
+- Auto-dismisses the toast after the display duration expires.
+- Marks the focused toast as read through mouse and keyboard interaction.
+- Handles failed mark-as-read requests gracefully by dismissing the toast locally.
+
+Accessibility behaviours covered:
+
+- Success notifications use `role="status"` with polite live announcement.
+- Error notifications use `role="alert"` with assertive live announcement.
+- Toast content includes accessible labels and semantic time information.
+
+---
 
 ### 2.2 Notifications Page
 
-* `NotificationsPage`: Displays the full notification history/list.
-* Notifications are ordered by newest first.
-* Each notification includes:
+The `NotificationsPage` displays the full notification history list.
 
-  * Notification category
-  * Notification icon
-  * Actor name
-  * Ride/destination information
-  * Time information
-  * Read/unread status for screen reader users
-* Fallback handling is implemented for:
+Key behaviours covered:
 
-  * Unknown actor
-  * Unknown ride/destination
-  * Different notification categories/types
+- Displays notification history ordered by newest first.
+- Shows notification category, icon, actor name, ride/destination information and time information.
+- Supports read/unread status for screen reader users.
+- Handles all supported notification categories.
+- Handles empty state and API failure gracefully.
+- Provides fallback copy for missing actor, ride or destination information.
+- Uses `aria-live="polite"` and `aria-relevant="additions text"` for dynamic notification updates.
 
 ---
 
 ## 3. QA & Test Coverage
 
-> **Rule:** Minimum 3 unit tests per function covering real edge cases. Minimum 3 UI tests per ViewController/page.
+### Test Summary
 
-### 3.1 Unit Tests (9 tests - all passing)
-
-| Function / Logic Area         | Real-Case Scenario Tested                            | Expected Result                                              | Pass (Y/N) |
-| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ | ---------- |
-| fetchNotifications            | Fetches notifications successfully                   | Returns notifications array with correct structure           | Y          |
-| fetchNotifications            | Backend returns 401 unauthorized                     | Throws "Unauthorized - please log in again" error            | Y          |
-| fetchNotifications            | Backend request fails with non-401 status            | Throws "Failed to fetch notifications" error                 | Y          |
-| markNotificationAsRead        | Successfully marks notification as read              | Calls correct API endpoint with proper headers               | Y          |
-| markNotificationAsRead        | Mark as read request fails                           | Throws "Failed to mark notification as read" error           | Y          |
-| markNotificationAsRead        | Network error occurs                                 | Throws network error message                                 | Y          |
-| Notification Categories       | Handles Ride Request notification                    | Returns notification with correct type and category          | Y          |
-| Notification Categories       | Handles Ride Accepted notification                   | Returns notification with success type                       | Y          |
-| Notification Categories       | Handles Request Canceled notification                | Returns notification with error type                         | Y          |
+| Test Type | File Location | Total Tests | Status |
+|---|---|---:|---|
+| Unit Tests | `frontend/src/lib/notifications.test.ts` | 9 | Passed |
+| UI Component Tests | `frontend/src/components/Notification/Notification.test.tsx` | 14 | Passed |
+| UI Page Tests | `frontend/src/pages/Notifications/NotificationsPage.test.tsx` | 13 | Passed |
+| E2E Tests | `frontend/tests/notifications.spec.ts` | 27 | Passed |
+| **Total** |  | **63** | **All Passing** |
 
 ---
 
-### 3.2 E2E Tests (27 tests - all passing, 0 skipped)
+## 4. Unit Test Coverage
 
-**Test file:** `frontend/tests/notifications.spec.ts` (9 tests × 3 browsers: Chromium, Firefox, WebKit)
+**Test file:** `frontend/src/lib/notifications.test.ts`  
+**Total:** 9 tests  
+**Status:** All passing
 
-| Component / Page          | Real-Case Scenario Tested                                 | Expected Result                                                               | Pass (Y/N) |
-| ------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------- |
-| `NotificationsPage`       | Renders request notification categories                   | Shows "Request Created", "Ride Request", "Ride Accepted" buttons              | Y          |
-| `NotificationsPage`       | Clicking notification marks it as read                    | Calls `/notifications/:id/read` API endpoint                                  | Y          |
-| `NotificationsPage`       | Empty state when API returns no notifications             | Shows "No notifications available" message                                    | Y          |
-| `NotificationsPage`       | Graceful handling when API fails (500 error)              | Shows empty state, remains usable                                             | Y          |
-| `NotificationsPage`       | All 8 notification categories render                      | All categories visible with correct icons and messages                        | Y          |
-| `NotificationsPage`       | Sorts by created date (newest first)                      | Most recent notification appears first                                        | Y          |
-| `NotificationsPage`       | Exposes read/unread state in accessible names             | aria-label includes "Read" or "Unread" prefix                                 | Y          |
-| `Notification` & Page     | WCAG 2.1 AA compliance (axe scan)                         | Zero accessibility violations (wcag2a, wcag2aa, wcag21aa)                     | Y          |
-| `NotificationsPage`       | aria-live region for dynamic updates                      | List has `aria-live="polite"` and `aria-relevant="additions text"`            | Y          |
-| `Notification`            | Screen reader announces notification details              | aria-label contains category, message text, and relative timestamp            | Y          |
+| Function / Logic Area | Scenario Tested | Expected Result | Pass |
+|---|---|---|---|
+| `fetchNotifications` | Fetches notifications successfully with valid user ID | Returns notifications array with correct structure | Y |
+| `fetchNotifications` | Backend returns 401 unauthorized | Throws `Unauthorized - please log in again` error | Y |
+| `fetchNotifications` | Backend request fails with non-401 status | Throws failed fetch error | Y |
+| `markNotificationAsRead` | Successfully marks notification as read | Calls `/notifications/:id/read` API with correct headers | Y |
+| `markNotificationAsRead` | Mark-as-read request fails | Throws failed mark-as-read error | Y |
+| `markNotificationAsRead` | Network error occurs | Throws network error message | Y |
+| Notification Categories | Handles Ride Request notification | Returns notification with `info` type and correct category | Y |
+| Notification Categories | Handles Ride Accepted notification | Returns notification with `success` type | Y |
+| Notification Categories | Handles Request Canceled notification | Returns notification with `error` type | Y |
 
 ---
 
+## 5. UI Component Test Coverage
 
-## 5. Pipeline Coverage Snippet
+**Test file:** `frontend/src/components/Notification/Notification.test.tsx`  
+**Total:** 14 tests  
+**Status:** All passing
+
+| Component / Feature | Scenario Tested | Expected Result | Pass |
+|---|---|---|---|
+| `Notification` component | No notifications available | No toast is displayed | Y |
+| `Notification` component | Ride Request notification | Toast shows category, actor name, join request message and destination | Y |
+| `Notification` component | User clicks close button | Toast is dismissed and mark-as-read API is called | Y |
+| `Notification` component | Notification type controls ARIA role | Error uses `role="alert"` and success uses `role="status"` | Y |
+| `Notification` component | Multiple unread notifications | Toast cycles to the next unread notification after dismissal | Y |
+| `Notification` component | Ride Created notification | Shows success icon and correct success message | Y |
+| `Notification` component | Request Canceled notification | Shows error styling, alert role and actor name | Y |
+| `Notification` component | Ride Accepted notification | Shows driver name and accepted request message | Y |
+| `Notification` component | Read or stale notifications | Read and notifications older than 10 minutes are ignored | Y |
+| `Notification` component | Passenger cancellation | Shows cancellation message and relative time formatting | Y |
+| `Notification` component | Multiple notification categories | Cycles through supported categories with correct copy | Y |
+| `Notification` component | Keyboard interaction | Enter key marks focused toast as read | Y |
+| `Notification` component | Mark-as-read API failure | Toast is dismissed locally and error is logged | Y |
+| `Notification` component | Accessibility attributes | Correct `aria-live` and role attributes are applied | Y |
+
+---
+
+## 6. UI Page Test Coverage
+
+**Test file:** `frontend/src/pages/Notifications/NotificationsPage.test.tsx`  
+**Total:** 13 tests  
+**Status:** All passing
+
+| Page / Feature | Scenario Tested | Expected Result | Pass |
+|---|---|---|---|
+| `NotificationsPage` | Page renders with proper structure | Navbar, heading and notification list are displayed | Y |
+| `NotificationsPage` | Multiple notification categories | Categories and icons are rendered correctly | Y |
+| `NotificationsPage` | Backend actor and ride data | Actor names and destinations are displayed correctly | Y |
+| `NotificationsPage` | User clicks notification | Calls `/notifications/:id/read` and remains on `/notifications` | Y |
+| `NotificationsPage` | Empty notification list | Shows `No notifications available` message | Y |
+| `NotificationsPage` | Time rendering | Each notification has a semantic `<time>` element with ISO dateTime | Y |
+| `NotificationsPage` | All 8 supported categories | All categories render correctly | Y |
+| `NotificationsPage` | Date sorting | Newest notification appears first | Y |
+| `NotificationsPage` | Missing ride details | Fallback copy is displayed | Y |
+| `NotificationsPage` | Fetch API failure | Error is logged and page remains usable | Y |
+| `NotificationsPage` | Mark-as-read failure | Error is logged and notification remains clickable | Y |
+| `NotificationsPage` | Read/unread accessibility | Accessible name includes read/unread state | Y |
+| `NotificationsPage` | Unknown category | Unknown category is handled gracefully | Y |
+
+---
+
+## 7. E2E Test Coverage
+
+**Test file:** `frontend/tests/notifications.spec.ts`  
+**Browsers:** Chromium, Firefox, WebKit  
+**Total:** 9 scenarios x 3 browsers = 27 tests  
+**Skipped:** 0  
+**Status:** All passing
+
+| Page / Feature | Scenario Tested | Expected Result | Pass |
+|---|---|---|---|
+| `NotificationsPage` | Renders request notification categories | Shows `Request Created`, `Ride Request` and `Ride Accepted` buttons | Y |
+| `NotificationsPage` | Clicking notification marks it as read | Calls `/notifications/:id/read` API endpoint | Y |
+| `NotificationsPage` | Empty state | Shows `No notifications available` message | Y |
+| `NotificationsPage` | API returns 500 error | Shows empty state and page remains usable | Y |
+| `NotificationsPage` | All 8 notification categories | All categories are visible with correct messages | Y |
+| `NotificationsPage` | Sorting by created date | Most recent notification appears first | Y |
+| `NotificationsPage` | WCAG 2.1 AA compliance | Axe scan returns zero accessibility violations | Y |
+| `NotificationsPage` | Screen reader announcement | Accessible label includes notification details and relative timestamp | Y |
+| `NotificationsPage` | Dynamic update live region | List uses `aria-live="polite"` and `aria-relevant="additions text"` | Y |
+
+---
+
+## 8. Pipeline Coverage
 
 ```text
 test_frontend: passed
 ```
 
-| File / Area                                     | % Stmts | % Branch | % Funcs | % Lines |
-| ----------------------------------------------- | ------: | -------: | ------: | ------: |
-| `src/pages/Notifications/NotificationsPage.tsx` |   97.14 |    91.66 |     100 |   97.01 |
-| `src/components/Notification/Notification.tsx`  |   84.09 |    69.64 |     100 |   84.41 |
+| File / Area | Statements | Branches | Functions | Lines |
+|---|---:|---:|---:|---:|
+| `src/pages/Notifications/NotificationsPage.tsx` | 97.87% | 92.18% | 100% | 100% |
+| `src/components/Notification/Notification.tsx` | 90.17% | 73.33% | 91.30% | 95.04% |
+
+**Note:** CSS module files are style-only files and are not considered part of the functional test coverage assessment.
 
 ---
 
