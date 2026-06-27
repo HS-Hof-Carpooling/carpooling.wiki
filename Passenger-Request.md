@@ -59,7 +59,7 @@ src/components/Profile         |   92.56 |       85 |    91.3 |   94.69 |
 ```
 
 ## 4. MR Compliance Checklist
-To be completed by the developer before assigning a reviewer.
+*To be completed by the developer before assigning a reviewer.*
 
 * [x] Feature is fully functional and tested on a device or simulator.
 * [x] Code is formatted, modularized, reusable, and free of `print()` / debug comments.
