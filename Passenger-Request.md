@@ -2,7 +2,10 @@
 
 ## 1. Context
 
-* **User Story:** As a driver or passenger, I want to manage booking requests, view pending trips, and configure vehicle seat capacities within my profile to improve ride coordination.
+* **User Story:** 
+  - Als Fahrer möchte ich die Liste der Fahrgäste für eine ausgewählte Route einsehen und wählen können, welche Fahrgäste ich akzeptiere, um meine Fahrt effizient zu verwalten.
+  - Als Fahrer möchte ich mein Automodell und die Anzahl der Sitzplätze auswählen, um die Gruppenroute einzurichten
+  - Als Fahrgast möchte ich sehen, wer sonst noch beim Fahrer mitfährt, damit ich mich bei der Buchung der Fahrt wohler fühle.
 * **Target Role:**
   - [ ] **Admin**
   - [x] **User**
