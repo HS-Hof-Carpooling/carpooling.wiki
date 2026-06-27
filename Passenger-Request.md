@@ -42,12 +42,17 @@
 * **Overall Statement Coverage:** ~97.5% (Modified files evaluation)
 
 ```text
-src/pages/PassengerRequest          |     100 |      100 |     100 |     100 |                                                                                     
-  PassengerRequestPage.module.css    |       0 |        0 |       0 |       0 |                                                                                       PassengerRequestPage.tsx           |     100 |      100 |     100 |     100 |       
-
- src/pages/Trips                     |     100 |      100 |     100 |     100 |                                                                                     
-  TripsPage.module.css               |       0 |        0 |       0 |       0 |                                                                                       TripsPage.tsx                      |     100 |      100 |     100 |     100 |                                                                                     
-  index.ts                           |       0 |        0 |       0 |       0 | 
-
- src/components/Profile              |   92.56 |       85 |    91.3 |   94.69 |                                                                                     
-  Profile.module.css                 |       0 |        0 |       0 |       0 |                                                                                       Profile.tsx                        |   92.56 |       85 |    91.3 |   94.69 | 167-169,304,492-493
+-------------------------------|---------|----------|---------|---------|---------------------------------------------
+File                           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                           
+-------------------------------|---------|----------|---------|---------|---------------------------------------------
+src/pages/PassengerRequest     |     100 |      100 |     100 |     100 |                                             
+  PassengerRequestPage.tsx     |     100 |      100 |     100 |     100 |                                             
+  PassengerRequestPage.module.css|     0 |        0 |       0 |       0 |                                             
+src/pages/Trips                |     100 |      100 |     100 |     100 |                                             
+  TripsPage.tsx                |     100 |      100 |     100 |     100 |                                             
+  TripsPage.module.css         |       0 |        0 |       0 |       0 |                                             
+  index.ts                     |       0 |        0 |       0 |       0 |                                             
+src/components/Profile         |   92.56 |       85 |    91.3 |   94.69 |                                             
+  Profile.tsx                  |   92.56 |       85 |    91.3 |   94.69 | 167-169,304,492-493                         
+  Profile.module.css           |       0 |        0 |       0 |       0 |                                             
+-------------------------------|---------|----------|---------|---------|---------------------------------------------
