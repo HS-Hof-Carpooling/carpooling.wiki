@@ -56,12 +56,13 @@ src/components/Profile         |   92.56 |       85 |    91.3 |   94.69 |
   Profile.tsx                  |   92.56 |       85 |    91.3 |   94.69 | 167-169,304,492-493                         
   Profile.module.css           |       0 |        0 |       0 |       0 |                                             
 -------------------------------|---------|----------|---------|---------|---------------------------------------------
+```
 
 ## 4. MR Compliance Checklist
 To be completed by the developer before assigning a reviewer.
 
-[x] Feature is fully functional and tested on a device or simulator.
-[x] Code is formatted, modularized, reusable, and free of print() / debug comments.
-[x] All Unit and UI tests passed successfully.
-[x] Feature branch is merging directly into Main (no feature-to-feature merges).
-[x] Submitted before the sprint deadline (Tuesday 23:59).
+* [x] Feature is fully functional and tested on a device or simulator.
+* [x] Code is formatted, modularized, reusable, and free of `print()` / debug comments.
+* [x] All Unit and UI tests passed successfully.
+* [x] Feature branch is merging directly into **Main** (no feature-to-feature merges).
+* [x] Submitted before the sprint deadline (Tuesday 23:59).
