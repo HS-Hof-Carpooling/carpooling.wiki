@@ -7,10 +7,10 @@ title: Layout Refactoring & Not Found Error Page
 
 * **User Story:** Als Nutzer der Zufahrzentrale-Plattform wünsche ich mir eine konsistente Kopfzeilennavigation in allen Ansichten sowie einen sofortigen visuellen Überblick über meine aktuelle Fahrt auf der Startseite.
 * **Target Role:**
-* [ ] **Admin**
-* [x] **User**
-* [x] **Driver**
-* [x] **Passenger**
+  - [ ] **Admin**
+  - [x] **User**
+  - [x] **Driver**
+  - [x] **Passenger**
 
 
 * **Author:** @tkhapra 
